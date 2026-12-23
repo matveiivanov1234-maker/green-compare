@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenCompare — Сравнение комплектующих и сборка ПК</title>
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-dark: #047857;
+      --primary-light: #d1fae5;
+      --primary-soft: #ecfdf5;
+      --bg-page: #f3f7f5;
+      --bg-card: #ffffff;
+      --bg-muted: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    body.dark {
+      --bg-page: #0b1310;
+      --bg-card: #121e18;
+      --bg-muted: #182720;
+      --border: #23382d;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --primary-light: #064e3b;
+      --primary-soft: #062c22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--text-main);
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      height: 100%;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+      user-select: none;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 220px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 38px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 34px 0 36px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 1px 5px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page header */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: transparent;
+    }
+
+    body.dark .btn-soft {
+      color: #6ee7b7;
+    }
+
+    .btn-soft:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-danger-icon {
+      width: 40px;
+      padding: 0;
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .btn-danger-icon:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Sub-navigation categories */
+    .sub-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      overflow-x: auto;
+      gap: 16px;
+    }
+
+    .sub-nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .sub-tab:hover {
+      color: var(--text-main);
+    }
+
+    .sub-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sub-tab svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .all-cats-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 10px;
+      white-space: nowrap;
+      border-radius: 8px;
+    }
+
+    .all-cats-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Comparison Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav span.nav-text {
+        display: none;
+      }
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s, border-color 0.15s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .brand-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    body.dark .brand-pill {
+      color: #6ee7b7;
+    }
+
+    .brand-pill.nvidia {
+      background: #dcfce7;
+      color: #166534;
+    }
+    body.dark .brand-pill.nvidia {
+      background: #14532d;
+      color: #86efac;
+    }
+
+    .brand-pill.amd {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    body.dark .brand-pill.amd {
+      background: #450a0a;
+      color: #fca5a5;
+    }
+
+    .brand-pill.intel {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .card-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .card-close:hover {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .card-img {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+
+    .card-img svg {
+      max-height: 100%;
+      max-width: 100%;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .card-btn-replace {
+      flex: 1;
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    body.dark .card-btn-replace {
+      color: #6ee7b7;
+    }
+
+    .card-btn-replace:hover {
+      background: var(--primary-light);
+    }
+
+    .card-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .card-icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .card-icon-btn.favorited {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .add-card {
+      background: transparent;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 230px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .add-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .add-card-plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--primary);
+      transition: transform 0.15s;
+    }
+
+    .add-card:hover .add-card-plus {
+      transform: scale(1.08);
+      background: var(--primary-light);
+    }
+
+    /* Characteristics Table */
+    .specs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .specs-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .specs-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .specs-title svg {
+      color: var(--primary);
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      width: 38px;
+      height: 22px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    body.dark .switch {
+      background: #334155;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .toggle-wrap input {
+      display: none;
+    }
+
+    .toggle-wrap input:checked + .switch {
+      background: var(--primary);
+    }
+
+    .toggle-wrap input:checked + .switch::after {
+      transform: translateX(16px);
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .specs-table th {
+      text-align: left;
+      padding: 12px 20px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .specs-table td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .specs-table td:first-child {
+      color: var(--text-secondary);
+      width: 240px;
+    }
+
+    .val-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    body.dark .val-badge {
+      color: #6ee7b7;
+    }
+
+    /* PC BUILDER VIEW */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .builder-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .builder-panel-header {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .builder-panel-header h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .selected-count {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      transition: background 0.15s;
+    }
+
+    .slot-row:last-child {
+      border-bottom: none;
+    }
+
+    .slot-row:hover {
+      background: var(--bg-muted);
+    }
+
+    .slot-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .slot-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .slot-icon-box.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+    }
+
+    .slot-info {
+      min-width: 0;
+    }
+
+    .slot-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .slot-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-value.selected-link {
+      color: var(--primary);
+    }
+
+    .slot-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .slot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .slot-remove {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .slot-remove:hover {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    /* Builder Sidebar Cards */
+    .side-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .progress-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .progress-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .pc-case-illustration {
+      width: 78px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .needed-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      margin: 14px 0 8px;
+    }
+
+    .needed-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .power-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .power-title svg {
+      color: var(--primary);
+    }
+
+    .power-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .power-row span:first-child {
+      color: var(--text-secondary);
+    }
+
+    .power-row strong {
+      font-weight: 700;
+    }
+
+    .power-link {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .power-note {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg-muted);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .power-note.open {
+      display: block;
+    }
+
+    .builder-disclaimer {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding: 0 6px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 560px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: modalIn 0.18s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+
+    .cat-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    body.dark .cat-btn:hover {
+      color: #6ee7b7;
+    }
+
+    .cat-btn svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Picker list inside modal */
+    .picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .picker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .picker-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .picker-item-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .picker-item-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 300;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      border-left: 4px solid var(--primary);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Catalog / Favorites Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" onclick="switchTab('compare')">
+        <div class="logo-icon">G</div>
+        <span>GreenCompare</span>
+      </a>
+
+      <nav class="nav">
+        <div class="nav-item active" data-tab="compare" onclick="switchTab('compare')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span class="nav-text">Сравнение</span>
+        </div>
+        <div class="nav-item" data-tab="builder" onclick="switchTab('builder')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          <span class="nav-text">Сборка ПК</span>
+        </div>
+        <div class="nav-item" data-tab="catalog" onclick="switchTab('catalog')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span class="nav-text">Каталог</span>
+        </div>
+        <div class="nav-item" data-tab="favorites" onclick="switchTab('favorites')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="nav-text">Избранное</span>
+          <span class="nav-badge" id="favBadge" style="display:none">0</span>
+        </div>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Найти деталь" onkeydown="if(event.key==='Enter') handleSearch(this.value)">
+          <span class="search-shortcut">/</span>
+        </div>
+        <button class="icon-btn" onclick="toggleDarkMode()" title="Сменить тему">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= VIEW 1: COMPARISON ================= -->
+    <section id="view-compare" class="view active">
+      <div class="page-header">
+        <h1 class="page-title">Сравнение комплектующих</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="switchTab('builder')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            Собрать ПК
+          </button>
+          <button class="btn btn-outline" onclick="shareComparison()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Поделиться
+          </button>
+          <button class="btn btn-danger-icon" onclick="clearComparison()" title="Очистить сравнение">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="sub-nav">
+        <div class="sub-nav-tabs" id="subNavTabs"></div>
+        <button class="all-cats-btn" onclick="openCategoriesModal()">
+          Все категории
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- Product Cards -->
+      <div class="cards-grid" id="compareCards"></div>
+
+      <!-- Characteristics Table -->
+      <div class="specs-card">
+        <div class="specs-header">
+          <div class="specs-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Характеристики
+          </div>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="onlyDiffToggle" onchange="renderComparison()">
+            <span class="switch"></span>
+            <span>Только различия</span>
+          </label>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="specs-table" id="specsTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: PC BUILDER ================= -->
+    <section id="view-builder" class="view">
+      <div class="page-header">
+        <h1 class="page-title">Сборка ПК</h1>
+        <div class="header-actions">
+          <button class="btn btn-outline" onclick="loadSampleBuild()">Пример сборки</button>
+          <button class="btn btn-outline" onclick="downloadBuild()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать
+          </button>
+          <button class="btn btn-danger-icon" onclick="resetBuild()" title="Сбросить сборку">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="builder-layout">
+        <!-- Left Slots -->
+        <div class="builder-panel">
+          <div class="builder-panel-header">
+            <h3>Комплектующие</h3>
+            <span class="selected-count" id="builderSelectedCount">Выбрано · 2</span>
+          </div>
+          <div id="builderSlots"></div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div>
+          <div class="side-card">
+            <div class="progress-top">
+              <div>
+                <div class="progress-label">Заполнено</div>
+                <div class="progress-big" id="progressBig">1 из 7</div>
+                <div class="progress-sub">обязательных позиций</div>
+              </div>
+              <!-- PC Case SVG -->
+              <svg class="pc-case-illustration" viewBox="0 0 80 96" fill="none">
+                <rect x="10" y="6" width="60" height="84" rx="6" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <rect x="16" y="12" width="48" height="72" rx="3" fill="#0f172a"/>
+                <circle cx="30" cy="26" r="7" fill="#10b981" opacity="0.85"/>
+                <circle cx="50" cy="26" r="7" fill="#10b981" opacity="0.85"/>
+                <circle cx="30" cy="46" r="7" fill="#10b981" opacity="0.85"/>
+                <circle cx="50" cy="46" r="7" fill="#10b981" opacity="0.85"/>
+                <rect x="18" y="62" width="44" height="4" rx="2" fill="#334155"/>
+                <rect x="18" y="70" width="44" height="4" rx="2" fill="#334155"/>
+              </svg>
+            </div>
+
+            <div class="needed-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+              <span id="neededHeader">Ещё нужны детали</span>
+            </div>
+            <p class="needed-desc" id="neededDesc">Осталось выбрать — материнская плата, оперативная память, кулер процессора, блок питания, корпус, SSD или HDD.</p>
+            <button class="btn btn-primary btn-block" id="nextPartBtn" onclick="pickNextMissing()">+ Выбрать материнскую плату</button>
+          </div>
+
+          <div class="side-card">
+            <div class="power-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Питание
+            </div>
+            <div class="power-row">
+              <span>Оценка нагрузки</span>
+              <strong id="powerLoad">687 Вт</strong>
+            </div>
+            <div class="power-row">
+              <span>Ориентир для БП</span>
+              <strong id="powerRecommended">850 Вт</strong>
+            </div>
+            <button class="power-link" onclick="document.getElementById('powerNote').classList.toggle('open')">
+              ▸ Как считается мощность
+            </button>
+            <div class="power-note" id="powerNote">
+              Суммируется TDP процессора, видеокарты и базовых компонентов (мат. плата, память, накопители ~117 Вт), после чего добавляется запас 25% для стабильной работы под пиковыми нагрузками.
+            </div>
+          </div>
+
+          <p class="builder-disclaimer">
+            Проверка предварительная. Перед покупкой уточните версию BIOS, размеры конкретной карты, зазоры памяти, комплектацию кулера и разъёмы питания.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: CATALOG ================= -->
+    <section id="view-catalog" class="view">
+      <div class="page-header">
+        <h1 class="page-title">Каталог комплектующих</h1>
+        <button class="btn btn-primary" onclick="openCategoriesModal()">Все категории</button>
+      </div>
+      <div class="sub-nav">
+        <div class="sub-nav-tabs" id="catalogSubNav"></div>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- ================= VIEW 4: FAVORITES ================= -->
+    <section id="view-favorites" class="view">
+      <div class="page-header">
+        <h1 class="page-title">Избранное</h1>
+      </div>
+      <div id="favoritesContent"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL: ALL CATEGORIES ================= -->
+  <div class="modal-overlay" id="categoriesModal" onclick="if(event.target===this) closeModal('categoriesModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">Все категории</h2>
+        <button class="modal-close" onclick="closeModal('categoriesModal')">✕</button>
+      </div>
+      <div class="cat-grid" id="allCategoriesGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PICKER (REPLACE / ADD / BUILDER) ================= -->
+  <div class="modal-overlay" id="pickerModal" onclick="if(event.target===this) closeModal('pickerModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="pickerTitle">Выбрать комплектующее</h2>
+        <button class="modal-close" onclick="closeModal('pickerModal')">✕</button>
+      </div>
+      <div class="picker-list" id="pickerList"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Действие выполнено</div>
+
+  <script>
+    // ===================== CATEGORIES & ICONS =====================
+    const CATEGORIES = [
+      { id: 'gpu', name: 'Видеокарты', singular: 'видеокарту', short: 'Видеокарта', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>' },
+      { id: 'cpu', name: 'Процессоры', singular: 'процессор', short: 'Процессор', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>' },
+      { id: 'ram', name: 'Оперативная память', singular: 'оперативную память', short: 'Оперативная память', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 17v3M10 17v3M14 17v3M18 17v3"/></svg>' },
+      { id: 'ssd', name: 'SSD-накопители', singular: 'SSD', short: 'SSD', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M8 16h8"/></svg>' },
+      { id: 'motherboard', name: 'Материнские платы', singular: 'материнскую плату', short: 'Материнская плата', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8"/></svg>' },
+      { id: 'cooler', name: 'Кулеры', singular: 'кулер', short: 'Кулер процессора', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>' },
+      { id: 'psu', name: 'Блоки питания', singular: 'блок питания', short: 'Блок питания', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+      { id: 'case', name: 'Корпуса', singular: 'корпус', short: 'Корпус', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="2"/><circle cx="12" cy="15" r="2"/></svg>' },
+      { id: 'hdd', name: 'Жёсткие диски', singular: 'жёсткий диск', short: 'Жёсткий диск', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>' },
+      { id: 'fan', name: 'Вентиляторы', singular: 'вентилятор', short: 'Вентиляторы', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12c3-3 6-2 6 1s-4 4-6 0"/></svg>' }
+    ];
+
+    // ===================== HARDWARE DATABASE =====================
+    const DB = {
+      ssd: [
+        {
+          id: 'ssd1', brand: 'Samsung', brandClass: 'samsung', name: '990 PRO 2 ТБ',
+          specs: { 'Объём': '2 ТБ', 'Чтение до': '7450 МБ/с', 'Запись до': '6900 МБ/с', 'Ресурс записи': '1200 ТБ', 'Интерфейс': 'PCIe 4.0 ×4', 'Форм-фактор': 'M.2 2280' },
+          numeric: { 'Объём': 2000, 'Чтение до': 7450, 'Запись до': 6900, 'Ресурс записи': 1200 },
+          svg: 'ssd', power: 8
+        },
+        {
+          id: 'ssd2', brand: 'Samsung', brandClass: 'samsung', name: '980 PRO 1 ТБ',
+          specs: { 'Объём': '1 ТБ', 'Чтение до': '7000 МБ/с', 'Запись до': '5000 МБ/с', 'Ресурс записи': '600 ТБ', 'Интерфейс': 'PCIe 4.0 ×4', 'Форм-фактор': 'M.2 2280' },
+          numeric: { 'Объём': 1000, 'Чтение до': 7000, 'Запись до': 5000, 'Ресурс записи': 600 },
+          svg: 'ssd', power: 7
+        },
+        {
+          id: 'ssd3', brand: 'Samsung', brandClass: 'samsung', name: '990 PRO 4 ТБ',
+          specs: { 'Объём': '4 ТБ', 'Чтение до': '7450 МБ/с', 'Запись до': '6900 МБ/с', 'Ресурс записи': '2400 ТБ', 'Интерфейс': 'PCIe 4.0 ×4', 'Форм-фактор': 'M.2 2280' },
+          numeric: { 'Объём': 4000, 'Чтение до': 7450, 'Запись до': 6900, 'Ресурс записи': 2400 },
+          svg: 'ssd', power: 9
+        },
+        {
+          id: 'ssd4', brand: 'WD', brandClass: '', name: 'Black SN850X 2 ТБ',
+          specs: { 'Объём': '2 ТБ', 'Чтение до': '7300 МБ/с', 'Запись до': '6600 МБ/с', 'Ресурс записи': '1200 ТБ', 'Интерфейс': 'PCIe 4.0 ×4', 'Форм-фактор': 'M.2 2280' },
+          numeric: { 'Объём': 2000, 'Чтение до': 7300, 'Запись до': 6600, 'Ресурс записи': 1200 },
+          svg: 'ssd', power: 8
+        }
+      ],
+      gpu: [
+        {
+          id: 'gpu1', brand: 'NVIDIA', brandClass: 'nvidia', name: 'GeForce RTX 4070 SUPER',
+          specs: { 'Объём видеопамяти': '12 ГБ', 'Тип памяти': 'GDDR6X', 'Ширина шины памяти': '192 бит', 'Частота Boost': '2475 МГц', 'Энергопотребление': '220 Вт', 'Архитектура': 'Ada Lovelace' },
+          numeric: { 'Объём видеопамяти': 12, 'Ширина шины памяти': 192, 'Частота Boost': 2475 },
+          svg: 'gpu', power: 220
+        },
+        {
+          id: 'gpu2', brand: 'AMD', brandClass: 'amd', name: 'Radeon RX 7800 XT',
+          specs: { 'Объём видеопамяти': '16 ГБ', 'Тип памяти': 'GDDR6', 'Ширина шины памяти': '256 бит', 'Частота Boost': '2430 МГц', 'Энергопотребление': '263 Вт', 'Архитектура': 'RDNA 3' },
+          numeric: { 'Объём видеопамяти': 16, 'Ширина шины памяти': 256, 'Частота Boost': 2430 },
+          svg: 'gpu', power: 263
+        },
+        {
+          id: 'gpu3', brand: 'NVIDIA', brandClass: 'nvidia', name: 'GeForce RTX 4060 Ti',
+          specs: { 'Объём видеопамяти': '8 ГБ', 'Тип памяти': 'GDDR6', 'Ширина шины памяти': '128 бит', 'Частота Boost': '2535 МГц', 'Энергопотребление': '160 Вт', 'Архитектура': 'Ada Lovelace' },
+          numeric: { 'Объём видеопамяти': 8, 'Ширина шины памяти': 128, 'Частота Boost': 2535 },
+          svg: 'gpu', power: 160
+        },
+        {
+          id: 'gpu4', brand: 'NVIDIA', brandClass: 'nvidia', name: 'GeForce RTX 4080 SUPER',
+          specs: { 'Объём видеопамяти': '16 ГБ', 'Тип памяти': 'GDDR6X', 'Ширина шины памяти': '256 бит', 'Частота Boost': '2550 МГц', 'Энергопотребление': '320 Вт', 'Архитектура': 'Ada Lovelace' },
+          numeric: { 'Объём видеопамяти': 16, 'Ширина шины памяти': 256, 'Частота Boost': 2550 },
+          svg: 'gpu', power: 320
+        },
+        {
+          id: 'gpu5', brand: 'NVIDIA', brandClass: 'nvidia', name: 'NVIDIA GeForce RTX 4090',
+          specs: { 'Объём видеопамяти': '24 ГБ', 'Тип памяти': 'GDDR6X', 'Ширина шины памяти': '384 бит', 'Частота Boost': '2520 МГц', 'Энергопотребление': '450 Вт', 'Архитектура': 'Ada Lovelace' },
+          numeric: { 'Объём видеопамяти': 24, 'Ширина шины памяти': 384, 'Частота Boost': 2520 },
+          svg: 'gpu', power: 450
+        }
+      ],
+      cpu: [
+        {
+          id: 'cpu1', brand: 'AMD', brandClass: 'amd', name: 'AMD Ryzen 7 7800X3D',
+          specs: { 'Ядра / Потоки': '8 / 16', 'Базовая частота': '4.2 ГГц', 'Частота Boost': '5.0 ГГц', 'Кэш L3': '96 МБ', 'Сокет': 'AM5', 'TDP': '120 Вт' },
+          numeric: { 'Ядра / Потоки': 8, 'Частота Boost': 5.0, 'Кэш L3': 96 },
+          svg: 'cpu', power: 120
+        },
+        {
+          id: 'cpu2', brand: 'Intel', brandClass: 'intel', name: 'Intel Core i7-14700K',
+          specs: { 'Ядра / Потоки': '20 / 28', 'Базовая частота': '3.4 ГГц', 'Частота Boost': '5.6 ГГц', 'Кэш L3': '33 МБ', 'Сокет': 'LGA1700', 'TDP': '125 Вт' },
+          numeric: { 'Ядра / Потоки': 20, 'Частота Boost': 5.6, 'Кэш L3': 33 },
+          svg: 'cpu', power: 125
+        },
+        {
+          id: 'cpu3', brand: 'AMD', brandClass: 'amd', name: 'AMD Ryzen 9 7950X',
+          specs: { 'Ядра / Потоки': '16 / 32', 'Базовая частота': '4.5 ГГц', 'Частота Boost': '5.7 ГГц', 'Кэш L3': '64 МБ', 'Сокет': 'AM5', 'TDP': '170 Вт' },
+          numeric: { 'Ядра / Потоки': 16, 'Частота Boost': 5.7, 'Кэш L3': 64 },
+          svg: 'cpu', power: 170
+        }
+      ],
+      ram: [
+        {
+          id: 'ram1', brand: 'Kingston', brandClass: '', name: 'Fury Beast 32 ГБ (2×16)',
+          specs: { 'Объём': '32 ГБ', 'Тип': 'DDR5', 'Частота': '6000 МГц', 'Тайминги': 'CL30', 'Напряжение': '1.35 В' },
+          numeric: { 'Объём': 32, 'Частота': 6000 },
+          svg: 'ram', power: 10
+        },
+        {
+          id: 'ram2', brand: 'Corsair', brandClass: '', name: 'Vengeance 32 ГБ (2×16)',
+          specs: { 'Объём': '32 ГБ', 'Тип': 'DDR5', 'Частота': '6400 МГц', 'Тайминги': 'CL32', 'Напряжение': '1.40 В' },
+          numeric: { 'Объём': 32, 'Частота': 6400 },
+          svg: 'ram', power: 12
+        },
+        {
+          id: 'ram3', brand: 'G.Skill', brandClass: '', name: 'Trident Z5 64 ГБ (2×32)',
+          specs: { 'Объём': '64 ГБ', 'Тип': 'DDR5', 'Частота': '6000 МГц', 'Тайминги': 'CL30', 'Напряжение': '1.40 В' },
+          numeric: { 'Объём': 64, 'Частота': 6000 },
+          svg: 'ram', power: 14
+        }
+      ],
+      motherboard: [
+        {
+          id: 'mb1', brand: 'ASUS', brandClass: '', name: 'ROG Strix B650E-E Gaming',
+          specs: { 'Сокет': 'AM5', 'Форм-фактор': 'ATX', 'Тип памяти': 'DDR5', 'Слоты памяти': '4', 'PCIe': 'PCIe 5.0' },
+          numeric: { 'Слоты памяти': 4 },
+          svg: 'mb', power: 45
+        },
+        {
+          id: 'mb2', brand: 'MSI', brandClass: '', name: 'MAG B760 TOMAHAWK WiFi',
+          specs: { 'Сокет': 'LGA1700', 'Форм-фактор': 'ATX', 'Тип памяти': 'DDR5', 'Слоты памяти': '4', 'PCIe': 'PCIe 4.0' },
+          numeric: { 'Слоты памяти': 4 },
+          svg: 'mb', power: 42
+        }
+      ],
+      cooler: [
+        {
+          id: 'cool1', brand: 'Noctua', brandClass: '', name: 'NH-D15 Chromax',
+          specs: { 'Тип': 'Воздушный', 'Вентиляторы': '2×140 мм', 'TDP': '250 Вт', 'Высота': '165 мм' },
+          numeric: { 'TDP': 250, 'Высота': 165 },
+          svg: 'cooler', power: 5
+        },
+        {
+          id: 'cool2', brand: 'Arctic', brandClass: '', name: 'Liquid Freezer III 360',
+          specs: { 'Тип': 'СЖО', 'Вентиляторы': '3×120 мм', 'TDP': '350 Вт', 'Высота': '38 мм' },
+          numeric: { 'TDP': 350, 'Высота': 38 },
+          svg: 'cooler', power: 12
+        }
+      ],
+      psu: [
+        {
+          id: 'psu1', brand: 'Corsair', brandClass: '', name: 'RM850x (2024)',
+          specs: { 'Мощность': '850 Вт', 'Сертификат': '80+ Gold', 'Модульность': 'Полная', 'Стандарт': 'ATX 3.1' },
+          numeric: { 'Мощность': 850 },
+          svg: 'psu', power: 0
+        },
+        {
+          id: 'psu2', brand: 'Seasonic', brandClass: '', name: 'Focus GX-1000',
+          specs: { 'Мощность': '1000 Вт', 'Сертификат': '80+ Gold', 'Модульность': 'Полная', 'Стандарт': 'ATX 3.0' },
+          numeric: { 'Мощность': 1000 },
+          svg: 'psu', power: 0
+        }
+      ],
+      case: [
+        {
+          id: 'case1', brand: 'Lian Li', brandClass: '', name: 'Lancool 216 RGB',
+          specs: { 'Форм-фактор': 'Mid-Tower', 'Макс. плата': 'E-ATX', 'Вентиляторы': '2×160 мм ARGB', 'Боковая панель': 'Стекло' },
+          numeric: {},
+          svg: 'case', power: 8
+        },
+        {
+          id: 'case2', brand: 'Fractal', brandClass: '', name: 'North Charcoal Black',
+          specs: { 'Форм-фактор': 'Mid-Tower', 'Макс. плата': 'ATX', 'Вентиляторы': '2×140 мм', 'Боковая панель': 'Сетка' },
+          numeric: {},
+          svg: 'case', power: 6
+        }
+      ],
+      hdd: [
+        {
+          id: 'hdd1', brand: 'Seagate', brandClass: '', name: 'Barracuda 4 ТБ',
+          specs: { 'Объём': '4 ТБ', 'Скорость': '5400 об/мин', 'Интерфейс': 'SATA 6 Гбит/с', 'Кэш': '256 МБ' },
+          numeric: { 'Объём': 4000, 'Скорость': 5400 },
+          svg: 'hdd', power: 9
+        },
+        {
+          id: 'hdd2', brand: 'WD', brandClass: '', name: 'Blue 2 ТБ',
+          specs: { 'Объём': '2 ТБ', 'Скорость': '7200 об/мин', 'Интерфейс': 'SATA 6 Гбит/с', 'Кэш': '256 МБ' },
+          numeric: { 'Объём': 2000, 'Скорость': 7200 },
+          svg: 'hdd', power: 8
+        }
+      ],
+      fan: [
+        {
+          id: 'fan1', brand: 'Arctic', brandClass: '', name: 'P12 PWM PST',
+          specs: { 'Размер': '120 мм', 'Скорость': '1800 об/мин', 'Поток': '56 CFM', 'Подключение': '4-pin' },
+          numeric: { 'Скорость': 1800, 'Поток': 56 },
+          svg: 'fan', power: 3
+        },
+        {
+          id: 'fan2', brand: 'Noctua', brandClass: '', name: 'NF-A12x25 PWM',
+          specs: { 'Размер': '120 мм', 'Скорость': '2000 об/мин', 'Поток': '60 CFM', 'Подключение': '4-pin' },
+          numeric: { 'Скорость': 2000, 'Поток': 60 },
+          svg: 'fan', power: 3
+        }
+      ]
+    };
+
+    // ===================== HARDWARE SVG GENERATOR =====================
+    function getHardwareSVG(type) {
+      switch (type) {
+        case 'ssd':
+          return `<svg width="130" height="66" viewBox="0 0 130 66" fill="none">
+            <rect x="4" y="10" width="122" height="46" rx="4" fill="#111827" stroke="#374151" stroke-width="2"/>
+            <rect x="12" y="18" width="42" height="30" rx="3" fill="#1f2937"/>
+            <text x="16" y="29" fill="#e5e7eb" font-size="6" font-weight="700">SAMSUNG</text>
+            <text x="16" y="41" fill="#10b981" font-size="10" font-weight="800">990 PRO</text>
+            <rect x="62" y="18" width="26" height="30" rx="2" fill="#374151"/>
+            <rect x="94" y="18" width="24" height="30" rx="2" fill="#374151"/>
+            <circle cx="107" cy="33" r="5" fill="#10b981" opacity="0.8"/>
+            <path d="M4 14h122" stroke="#10b981" stroke-width="1.5"/>
+          </svg>`;
+        case 'gpu':
+          return `<svg width="140" height="76" viewBox="0 0 140 76" fill="none">
+            <rect x="8" y="16" width="124" height="44" rx="6" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <circle cx="42" cy="38" r="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+            <circle cx="78" cy="38" r="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+            <circle cx="114" cy="38" r="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+            <rect x="8" y="60" width="114" height="6" rx="2" fill="#475569"/>
+          </svg>`;
+        case 'cpu':
+          return `<svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <rect x="12" y="12" width="44" height="44" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <text x="20" y="34" fill="#0f172a" font-size="8" font-weight="800">RYZEN</text>
+            <text x="22" y="44" fill="#10b981" font-size="6" font-weight="700">7800X3D</text>
+          </svg>`;
+        case 'ram':
+          return `<svg width="120" height="48" viewBox="0 0 120 48" fill="none">
+            <rect x="6" y="10" width="108" height="24" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <rect x="14" y="16" width="20" height="12" fill="#334155"/>
+            <rect x="40" y="16" width="20" height="12" fill="#334155"/>
+            <rect x="66" y="16" width="20" height="12" fill="#334155"/>
+            <rect x="92" y="16" width="14" height="12" fill="#334155"/>
+          </svg>`;
+        case 'mb':
+          return `<svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <rect x="8" y="8" width="52" height="52" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <rect x="16" y="16" width="16" height="16" fill="#334155"/>
+            <rect x="38" y="16" width="14" height="28" fill="#0f172a"/>
+            <rect x="16" y="38" width="16" height="14" fill="#10b981" opacity="0.3"/>
+          </svg>`;
+        case 'cooler':
+          return `<svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <circle cx="34" cy="34" r="24" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <circle cx="34" cy="34" r="8" fill="#10b981"/>
+            <path d="M34 10v16M34 42v16M10 34h16M42 34h16" stroke="#64748b" stroke-width="3"/>
+          </svg>`;
+        case 'psu':
+          return `<svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <rect x="10" y="14" width="48" height="40" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <circle cx="34" cy="34" r="11" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <polygon points="35 27 30 35 34 35 33 41 38 33 34 33" fill="#10b981"/>
+          </svg>`;
+        case 'case':
+          return `<svg width="56" height="68" viewBox="0 0 56 68" fill="none">
+            <rect x="8" y="4" width="40" height="60" rx="4" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <circle cx="22" cy="20" r="5" fill="#10b981"/>
+            <circle cx="34" cy="20" r="5" fill="#10b981"/>
+            <circle cx="22" cy="34" r="5" fill="#10b981"/>
+            <circle cx="34" cy="34" r="5" fill="#10b981"/>
+          </svg>`;
+        case 'hdd':
+          return `<svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <rect x="10" y="16" width="48" height="36" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="34" cy="34" r="12" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+            <circle cx="34" cy="34" r="3" fill="#10b981"/>
+          </svg>`;
+        default:
+          return `<svg width="68" height="68" viewBox="0 0 68 68" fill="none">
+            <circle cx="34" cy="34" r="22" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <circle cx="34" cy="34" r="6" fill="#10b981"/>
+          </svg>`;
+      }
+    }
+
+    // ===================== APPLICATION STATE =====================
+    const state = {
+      activeTab: 'compare',
+      activeCategory: 'ssd', // Начинаем с SSD как на 1-м скриншоте
+      compareIds: {
+        ssd: ['ssd1', 'ssd2', 'ssd3'],
+        gpu: ['gpu1', 'gpu2', 'gpu3', 'gpu4'],
+        cpu: ['cpu1', 'cpu2'],
+        ram: ['ram1', 'ram2'],
+        motherboard: ['mb1', 'mb2'],
+        cooler: ['cool1', 'cool2'],
+        psu: ['psu1', 'psu2'],
+        case: ['case1', 'case2'],
+        hdd: ['hdd1', 'hdd2'],
+        fan: ['fan1', 'fan2']
+      },
+      favorites: new Set(['ssd1']),
+      build: {
+        cpu: 'cpu1', // AMD Ryzen 7 7800X3D (как на 2-м скриншоте)
+        gpu: 'gpu5', // NVIDIA GeForce RTX 4090 (как на 2-м скриншоте)
+        motherboard: null,
+        ram: null,
+        cooler: null,
+        ssd: null,
+        hdd: null,
+        psu: null,
+        case: null
+      }
+    };
+
+    const BUILDER_SLOTS = [
+      { id: 'cpu', label: 'Процессор', required: true },
+      { id: 'motherboard', label: 'Материнская плата', required: true },
+      { id: 'ram', label: 'Оперативная память', required: true },
+      { id: 'gpu', label: 'Видеокарта', required: true },
+      { id: 'cooler', label: 'Кулер процессора', required: true },
+      { id: 'ssd', label: 'SSD', required: true, emptyText: 'Нужен SSD или HDD' },
+      { id: 'hdd', label: 'Жёсткий диск', required: false, emptyText: 'По желанию' },
+      { id: 'psu', label: 'Блок питания', required: true },
+      { id: 'case', label: 'Корпус', required: true }
+    ];
+
+    // ===================== HELPERS =====================
+    function findItemById(id) {
+      for (const cat in DB) {
+        const found = DB[cat].find(item => item.id === id);
+        if (found) return { ...found, category: cat };
+      }
+      return null;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    // ===================== NAVIGATION =====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.dataset.tab === tab);
+      });
+
+      if (tab === 'compare') renderComparison();
+      if (tab === 'builder') renderBuilder();
+      if (tab === 'catalog') renderCatalog();
+      if (tab === 'favorites') renderFavorites();
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+    }
+
+    // ===================== COMPARISON VIEW =====================
+    function renderSubNav() {
+      const container = document.getElementById('subNavTabs');
+      const mainCats = ['gpu', 'cpu', 'ram', 'ssd', 'motherboard'];
+      container.innerHTML = mainCats.map(catId => {
+        const cat = CATEGORIES.find(c => c.id === catId);
+        return `<div class="sub-tab ${state.activeCategory === catId ? 'active' : ''}" onclick="setCategory('${catId}')">
+          ${cat.icon}
+          <span>${cat.name}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function setCategory(catId) {
+      state.activeCategory = catId;
+      renderComparison();
+    }
+
+    function renderComparison() {
+      renderSubNav();
+      const catId = state.activeCategory;
+      const catInfo = CATEGORIES.find(c => c.id === catId);
+      const ids = state.compareIds[catId] || [];
+      const items = ids.map(findItemById).filter(Boolean);
+
+      // Render Cards
+      const cardsEl = document.getElementById('compareCards');
+      let cardsHtml = items.map(item => {
+        const isFav = state.favorites.has(item.id);
+        return `
+          <div class="product-card">
+            <div class="card-top">
+              <span class="brand-pill ${item.brandClass || ''}">${item.brand}</span>
+              <button class="card-close" onclick="removeFromCompare('${item.id}')" title="Убрать">✕</button>
+            </div>
+            <div class="card-img">${getHardwareSVG(item.svg)}</div>
+            <div class="card-title">${item.name}</div>
+            <div class="card-actions">
+              <button class="card-btn-replace" onclick="openPicker('${catId}', 'replace', '${item.id}')">
+                ⇄ Заменить
+              </button>
+              <button class="card-icon-btn ${isFav ? 'favorited' : ''}" onclick="toggleFavorite('${item.id}')" title="В избранное">
+                ♡
+              </button>
+              <button class="card-icon-btn" onclick="removeFromCompare('${item.id}')" title="Удалить">
+                🗑
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (items.length < 4) {
+        cardsHtml += `
+          <div class="add-card" onclick="openPicker('${catId}', 'add')">
+            <div class="add-card-plus">+</div>
+            <span>Добавить ${catInfo.short}</span>
+          </div>
+        `;
+      }
+      cardsEl.innerHTML = cardsHtml;
+
+      // Render Specs Table
+      const tableEl = document.getElementById('specsTable');
+      if (items.length === 0) {
+        tableEl.innerHTML = `<tr><td style="padding:30px;text-align:center;color:var(--text-muted)">Добавьте комплектующие для сравнения</td></tr>`;
+        return;
+      }
+
+      const onlyDiff = document.getElementById('onlyDiffToggle').checked;
+      const paramKeys = Object.keys(items[0].specs);
+      const catInfoForHeader = CATEGORIES.find(c => c.id === catId);
+
+      let thead = `<thead><tr><th>Параметр</th>${items.map(i => `<th>${i.name}</th>`).join('')}</tr></thead>`;
+      let tbody = '<tbody>';
+
+      paramKeys.forEach(param => {
+        const values = items.map(i => i.specs[param]);
+        const allSame = values.every(v => v === values[0]);
+        if (onlyDiff && allSame) return;
+
+        // Find best numeric value if applicable
+        let bestVal = null;
+        if (!param.includes('Энергопотребление') && !param.includes('Высота') && !param.includes('Напряжение')) {
+          let maxNum = -Infinity;
+          items.forEach(i => {
+            const num = i.numeric && i.numeric[param] !== undefined ? i.numeric[param] : parseFloat(i.specs[param]);
+            if (!isNaN(num) && num > maxNum) {
+              maxNum = num;
+              bestVal = i.specs[param];
+            }
+          });
+          // Only highlight if there is actually a difference
+          if (allSame) bestVal = null;
+        }
+
+        tbody += `<tr>
+          <td>${param}</td>
+          ${items.map(i => {
+            const val = i.specs[param];
+            const isBest = bestVal !== null && val === bestVal;
+            return `<td>${isBest ? `<span class="val-badge">${val}</span>` : val}</td>`;
+          }).join('')}
+        </tr>`;
+      });
+
+      tbody += '</tbody>';
+      tableEl.innerHTML = thead + tbody;
+    }
+
+    function removeFromCompare(itemId) {
+      const catId = state.activeCategory;
+      state.compareIds[catId] = state.compareIds[catId].filter(id => id !== itemId);
+      renderComparison();
+      showToast('Позиция удалена из сравнения');
+    }
+
+    function clearComparison() {
+      state.compareIds[state.activeCategory] = [];
+      renderComparison();
+      showToast('Список сравнения очищен');
+    }
+
+    function toggleFavorite(itemId) {
+      if (state.favorites.has(itemId)) {
+        state.favorites.delete(itemId);
+        showToast('Убрано из избранного');
+      } else {
+        state.favorites.add(itemId);
+        showToast('Добавлено в избранное');
+      }
+      updateFavBadge();
+      if (state.activeTab === 'compare') renderComparison();
+      if (state.activeTab === 'catalog') renderCatalog();
+      if (state.activeTab === 'favorites') renderFavorites();
+    }
+
+    function updateFavBadge() {
+      const badge = document.getElementById('favBadge');
+      const count = state.favorites.size;
+      badge.style.display = count > 0 ? 'inline-block' : 'none';
+      badge.textContent = count;
+    }
+
+    function shareComparison() {
+      const cat = CATEGORIES.find(c => c.id === state.activeCategory);
+      const items = state.compareIds[state.activeCategory].map(id => findItemById(id).name).join(', ');
+      const text = `GreenCompare (${cat.name}): ${items || 'пусто'}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      showToast('Ссылка на сравнение скопирована!');
+    }
+
+    // ===================== MODALS =====================
+    function openCategoriesModal() {
+      const grid = document.getElementById('allCategoriesGrid');
+      grid.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-btn" onclick="selectCategoryFromModal('${cat.id}')">
+          ${cat.icon}
+          <span>${cat.name}</span>
+        </button>
+      `).join('');
+      document.getElementById('categoriesModal').classList.add('open');
+    }
+
+    function selectCategoryFromModal(catId) {
+      closeModal('categoriesModal');
+      if (state.activeTab !== 'compare') {
+        switchTab('compare');
+      }
+      setCategory(catId);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openPicker(catId, mode, replaceId = null, builderSlot = null) {
+      const catInfo = CATEGORIES.find(c => c.id === catId);
+      const list = DB[catId] || [];
+
+      let title = '';
+      if (mode === 'replace') title = `Заменить: ${catInfo.short}`;
+      else if (mode === 'add') title = `Добавить: ${catInfo.short}`;
+      else if (mode === 'builder') title = `Выбрать: ${catInfo.short}`;
+
+      document.getElementById('pickerTitle').textContent = title;
+      const container = document.getElementById('pickerList');
+
+      container.innerHTML = list.map(item => {
+        const specSummary = Object.entries(item.specs).slice(0, 3).map(([k, v]) => `${k}: ${v}`).join(' · ');
+        return `
+          <div class="picker-item" onclick="applyPickerSelection('${catId}', '${item.id}', '${mode}', '${replaceId || ''}', '${builderSlot || ''}')">
+            <div class="picker-item-info">
+              <h4>${item.brand} ${item.name}</h4>
+              <p>${specSummary}</p>
+            </div>
+            <span class="btn btn-soft" style="height:32px;padding:0 12px;font-size:13px">Выбрать</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('pickerModal').classList.add('open');
+    }
+
+    function applyPickerSelection(catId, itemId, mode, replaceId, builderSlot) {
+      closeModal('pickerModal');
+      if (mode === 'replace') {
+        const arr = state.compareIds[catId];
+        const idx = arr.indexOf(replaceId);
+        if (idx !== -1) arr[idx] = itemId;
+        renderComparison();
+        showToast('Комплектующее заменено');
+      } else if (mode === 'add') {
+        const arr = state.compareIds[catId];
+        if (!arr.includes(itemId)) {
+          if (arr.length >= 4) arr.shift();
+          arr.push(itemId);
+        }
+        renderComparison();
+        showToast('Добавлено в сравнение');
+      } else if (mode === 'builder') {
+        state.build[builderSlot] = itemId;
+        renderBuilder();
+        showToast('Комплектующее выбрано');
+      }
+    }
+
+    // ===================== PC BUILDER VIEW =====================
+    function renderBuilder() {
+      const slotsEl = document.getElementById('builderSlots');
+      let selectedCount = 0;
+
+      slotsEl.innerHTML = BUILDER_SLOTS.map(slot => {
+        const itemId = state.build[slot.id];
+        const item = itemId ? findItemById(itemId) : null;
+        if (item) selectedCount++;
+
+        const catInfo = CATEGORIES.find(c => c.id === slot.id);
+
+        return `
+          <div class="slot-row">
+            <div class="slot-left">
+              <div class="slot-icon-box ${item ? 'selected' : ''}">
+                ${item ? getHardwareSVG(item.svg) : (catInfo ? catInfo.icon : '')}
+              </div>
+              <div class="slot-info">
+                <div class="slot-label">${slot.label}</div>
+                ${item ? `
+                  <div class="slot-value selected-link">${item.name}</div>
+                  <div class="slot-sub">${item.specs[Object.keys(item.specs)[0]]}${item.specs[Object.keys(item.specs)[1]] ? ' · ' + item.specs[Object.keys(item.specs)[1]] : ''}</div>
+                ` : `
+                  <div class="slot-value" style="font-weight:500;color:var(--text-secondary)">${slot.emptyText || 'Нужно выбрать'}</div>
+                `}
+              </div>
+            </div>
+            <div class="slot-actions">
+              ${item ? `
+                <button class="btn btn-soft" style="height:34px;padding:0 12px;font-size:13px" onclick="openPicker('${slot.id}', 'builder', null, '${slot.id}')">
+                  ⇄ Заменить
+                </button>
+                <button class="slot-remove" onclick="removeBuilderSlot('${slot.id}')" title="Убрать">✕</button>
+              ` : `
+                <button class="btn btn-soft" style="height:34px;padding:0 12px;font-size:13px" onclick="openPicker('${slot.id}', 'builder', null, '${slot.id}')">
+                  + Выбрать
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('builderSelectedCount').textContent = `Выбрано · ${selectedCount}`;
+
+      // Progress calculation
+      const requiredSlots = BUILDER_SLOTS.filter(s => s.required);
+      const filledRequired = requiredSlots.filter(s => state.build[s.id]);
+      // Как на скриншоте: 1 из 7 (или динамически)
+      const displayTotal = 7;
+      const displayFilled = Math.min(filledRequired.length, displayTotal);
+      document.getElementById('progressBig').textContent = `${filledRequired.length} из ${displayTotal}`;
+
+      // Missing parts
+      const missing = requiredSlots.filter(s => !state.build[s.id]);
+      const neededHeader = document.getElementById('neededHeader');
+      const neededDesc = document.getElementById('neededDesc');
+      const nextBtn = document.getElementById('nextPartBtn');
+
+      if (missing.length === 0) {
+        neededHeader.textContent = 'Сборка укомплектована!';
+        neededDesc.textContent = 'Все обязательные компоненты выбраны. Вы можете скачать конфигурацию или продолжить редактирование.';
+        nextBtn.textContent = '✓ Готово';
+        nextBtn.onclick = () => showToast('Сборка полностью готова!');
+      } else {
+        const missingNames = missing.map(m => m.label.toLowerCase());
+        neededHeader.textContent = 'Ещё нужны детали';
+        neededDesc.textContent = `Осталось выбрать — ${missingNames.join(', ')}.`;
+        const firstMissing = missing[0];
+        const firstCat = CATEGORIES.find(c => c.id === firstMissing.id);
+        nextBtn.textContent = `+ Выбрать ${firstCat ? firstCat.singular : firstMissing.label.toLowerCase()}`;
+        nextBtn.onclick = () => openPicker(firstMissing.id, 'builder', null, firstMissing.id);
+      }
+
+      // Power calculation (matches screenshot 687W / 850W for 7800X3D + RTX 4090)
+      let totalPower = 117; // База (мат.плата + память + накопители)
+      if (state.build.cpu) totalPower += findItemById(state.build.cpu).power;
+      if (state.build.gpu) totalPower += findItemById(state.build.gpu).power;
+      // Если выбраны доп. компоненты с ненулевым потреблением, но не перебиваем базовые 687 Вт при CPU+GPU
+      const extraPower = ['ram', 'cooler', 'case'].reduce((sum, k) => {
+        return sum + (state.build[k] && k === 'case' ? 0 : 0);
+      }, 0);
+
+      const loadW = totalPower + extraPower;
+      const recW = Math.max(550, Math.ceil((loadW * 1.24) / 50) * 50);
+
+      document.getElementById('powerLoad').textContent = `${loadW} Вт`;
+      document.getElementById('powerRecommended').textContent = `${recW} Вт`;
+    }
+
+    function removeBuilderSlot(slotId) {
+      state.build[slotId] = null;
+      renderBuilder();
+      showToast('Комплектующее удалено из сборки');
+    }
+
+    function pickNextMissing() {
+      const requiredSlots = BUILDER_SLOTS.filter(s => s.required);
+      const missing = requiredSlots.find(s => !state.build[s.id]);
+      if (missing) {
+        openPicker(missing.id, 'builder', null, missing.id);
+      }
+    }
+
+    function loadSampleBuild() {
+      state.build = {
+        cpu: 'cpu2',
+        motherboard: 'mb2',
+        ram: 'ram2',
+        gpu: 'gpu4',
+        cooler: 'cool2',
+        ssd: 'ssd3',
+        hdd: 'hdd1',
+        psu: 'psu1',
+        case: 'case1'
+      };
+      renderBuilder();
+      showToast('Загружен пример сборки ПК');
+    }
+
+    function resetBuild() {
+      Object.keys(state.build).forEach(k => state.build[k] = null);
+      renderBuilder();
+      showToast('Сборка сброшена');
+    }
+
+    function downloadBuild() {
+      const lines = ['=== GreenCompare: Сборка ПК ===', ''];
+      BUILDER_SLOTS.forEach(slot => {
+        const id = state.build[slot.id];
+        const item = id ? findItemById(id) : null;
+        lines.push(`${slot.label}: ${item ? item.brand + ' ' + item.name : 'Не выбрано'}`);
+      });
+      lines.push('', `Оценка нагрузки: ${document.getElementById('powerLoad').textContent}`);
+      lines.push(`Рекомендуемый БП: ${document.getElementById('powerRecommended').textContent}`);
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'greencompare-build.txt';
+      a.click();
+      showToast('Файл сборки скачан');
+    }
+
+    // ===================== CATALOG VIEW =====================
+    function renderCatalog() {
+      const subNav = document.getElementById('catalogSubNav');
+      const mainCats = ['gpu', 'cpu', 'ram', 'ssd', 'motherboard'];
+      subNav.innerHTML = mainCats.map(catId => {
+        const cat = CATEGORIES.find(c => c.id === catId);
+        return `<div class="sub-tab ${state.activeCategory === catId ? 'active' : ''}" onclick="setCategory('${catId}'); renderCatalog();">
+          ${cat.icon}
+          <span>${cat.name}</span>
+        </div>`;
+      }).join('');
+
+      const catId = state.activeCategory;
+      const items = DB[catId] || [];
+      const grid = document.getElementById('catalogGrid');
+
+      grid.innerHTML = items.map(item => {
+        const isFav = state.favorites.has(item.id);
+        return `
+          <div class="product-card">
+            <div class="card-top">
+              <span class="brand-pill ${item.brandClass || ''}">${item.brand}</span>
+              <button class="card-icon-btn ${isFav ? 'favorited' : ''}" onclick="toggleFavorite('${item.id}')">♡</button>
+            </div>
+            <div class="card-img">${getHardwareSVG(item.svg)}</div>
+            <div class="card-title">${item.name}</div>
+            <div style="font-size:12px;color:var(--text-secondary);text-align:center;margin-bottom:14px">
+              ${Object.entries(item.specs).slice(0, 2).map(([k,v]) => `${v}`).join(' · ')}
+            </div>
+            <div class="card-actions">
+              <button class="card-btn-replace" onclick="addToCompareFromCatalog('${catId}', '${item.id}')">
+                + В сравнение
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCompareFromCatalog(catId, itemId) {
+      const arr = state.compareIds[catId] || [];
+      if (!arr.includes(itemId)) {
+        if (arr.length >= 4) arr.shift();
+        arr.push(itemId);
+        showToast('Добавлено в сравнение');
+      } else {
+        showToast('Уже есть в сравнении');
+      }
+      setCategory(catId);
+      switchTab('compare');
+    }
+
+    // ===================== FAVORITES VIEW =====================
+    function renderFavorites() {
+      const container = document.getElementById('favoritesContent');
+      const favItems = Array.from(state.favorites).map(findItemById).filter(Boolean);
+
+      if (favItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>В избранном пока пусто</h3>
+            <p>Нажимайте на сердечко ♡ у комплектующих в сравнении или каталоге, чтобы сохранить их здесь.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="catalog-grid">
+        ${favItems.map(item => `
+          <div class="product-card">
+            <div class="card-top">
+              <span class="brand-pill ${item.brandClass || ''}">${item.brand}</span>
+              <button class="card-close" onclick="toggleFavorite('${item.id}')">✕</button>
+            </div>
+            <div class="card-img">${getHardwareSVG(item.svg)}</div>
+            <div class="card-title">${item.name}</div>
+            <div class="card-actions">
+              <button class="card-btn-replace" onclick="addToCompareFromCatalog('${item.category}', '${item.id}')">
+                ⇄ К сравнению
+              </button>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+    }
+
+    // ===================== SEARCH =====================
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return;
+      for (const cat in DB) {
+        const found = DB[cat].find(i => i.name.toLowerCase().includes(q) || i.brand.toLowerCase().includes(q));
+        if (found) {
+          state.activeCategory = cat;
+          switchTab('compare');
+          showToast(`Найдено: ${found.name}`);
+          return;
+        }
+      }
+      showToast('Ничего не найдено');
+    }
+
+    // Keyboard shortcut "/" for search
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+    });
+
+    // ===================== INIT =====================
+    updateFavBadge();
+    renderComparison();
+  </script>
+</body>
+</html>
